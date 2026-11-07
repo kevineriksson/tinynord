@@ -333,8 +333,74 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function setRoute(r) {
+// ─── URL routing ───────────────────────────────────────────────────────
+// Every page and product gets its own URL, so each one is a real browser
+// history entry: Back walks back through the site instead of leaving it, and
+// links are shareable. Hash URLs are used on purpose — they need no server
+// rewrite rules, so deep links cannot 404 on a static host.
+const PAGE_ROUTES = ['home', 'about', 'retailers'];
+
+function routeToHash(route, product) {
+  if (product) return '#/product/' + encodeURIComponent(product.code);
+  if (route.page === 'category' && route.cat) return '#/category/' + encodeURIComponent(route.cat);
+  if (route.page && route.page !== 'home') return '#/' + encodeURIComponent(route.page);
+  return '#/';
+}
+
+// Parse a hash into { route, productCode }. Anything unrecognised falls back
+// to home rather than rendering a blank page.
+function parseHash(hash) {
+  const home = { route: { page: 'home' }, productCode: null };
+  const raw = String(hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
+  if (!raw) return home;
+
+  let parts;
+  try {
+    parts = raw.split('/').map(decodeURIComponent);
+  } catch (err) {
+    return home; // malformed percent-encoding
+  }
+
+  if (parts[0] === 'category' && parts[1]) {
+    const cat = CATEGORIES.find(c => c.id === parts[1]);
+    return cat ? { route: { page: 'category', cat: cat.id }, productCode: null } : home;
+  }
+  if (parts[0] === 'product' && parts[1]) {
+    const prod = PRODUCTS.find(x => x.code === parts[1]);
+    // A product opens as a modal over its own category page, so a shared
+    // product link lands on something sensible behind the modal.
+    return prod
+      ? { route: { page: 'category', cat: prod.category }, productCode: prod.code }
+      : home;
+  }
+  if (PAGE_ROUTES.indexOf(parts[0]) !== -1) return { route: { page: parts[0] }, productCode: null };
+  return home;
+}
+
+function sameRoute(a, b) {
+  if (!a || !b) return false;
+  return a.page === b.page && (a.cat || null) === (b.cat || null);
+}
+
+// The hash we have already rendered. Tracked so that the history events we
+// provoke ourselves don't trigger a second, redundant render.
+let _appliedHash = null;
+// True when the open product modal pushed its own history entry (as opposed
+// to being deep-linked, where there is no entry of ours to pop).
+let _productPushed = false;
+
+function currentHash() { return window.location.hash || ''; }
+
+function setRoute(r, opts) {
+  opts = opts || {};
   state.route = r;
+  if (!opts.fromHistory) {
+    const next = routeToHash(r, null);
+    if (next !== currentHash()) {
+      history.pushState(null, '', next);
+    }
+    _appliedHash = currentHash();
+  }
   renderApp();
   requestAnimationFrame(() => {
     if (r.anchor) {
@@ -406,18 +472,64 @@ function unlockBodyScroll() {
   window.scrollTo(0, _savedScrollY);
 }
 
-function openProduct(id) {
+function openProduct(id, opts) {
+  opts = opts || {};
   state.activeProduct = PRODUCTS.find(p => p.code === id) || null;
   state.modalImgIdx = 0;
+  if (!opts.fromHistory && state.activeProduct) {
+    const next = routeToHash(state.route, state.activeProduct);
+    if (next !== currentHash()) {
+      history.pushState(null, '', next);
+      _productPushed = true;
+    }
+    _appliedHash = currentHash();
+  }
   renderModal();
   if (state.activeProduct) lockBodyScroll();
   else unlockBodyScroll();
 }
 
-function closeProduct() {
+function closeProduct(opts) {
+  opts = opts || {};
+  const wasOpen = !!state.activeProduct;
   state.activeProduct = null;
   renderModal();
   unlockBodyScroll();
+  if (opts.fromHistory) { _productPushed = false; return; }
+  if (!wasOpen) return;
+  if (_productPushed) {
+    // Pop our own entry, so closing the modal and pressing Back are the same
+    // move and the product URL doesn't linger in the history stack.
+    _productPushed = false;
+    history.back();
+  } else {
+    // Deep-linked straight to the product: there is no entry of ours to pop,
+    // so rewrite the URL in place instead of sending the visitor off-site.
+    const next = routeToHash(state.route, null);
+    history.replaceState(null, '', next);
+    _appliedHash = currentHash();
+  }
+}
+
+// Render whatever the current URL points at. Called on back/forward and on
+// first load; never pushes history itself.
+function applyLocation() {
+  const hash = currentHash();
+  if (hash === _appliedHash) return;
+  _appliedHash = hash;
+  const parsed = parseHash(hash);
+  // Skip the page re-render when only the modal changed, so closing a product
+  // doesn't throw the visitor back to the top of the category page.
+  if (!sameRoute(parsed.route, state.route)) {
+    setRoute(parsed.route, { fromHistory: true });
+  }
+  if (parsed.productCode) {
+    if (!state.activeProduct || state.activeProduct.code !== parsed.productCode) {
+      openProduct(parsed.productCode, { fromHistory: true });
+    }
+  } else if (state.activeProduct) {
+    closeProduct({ fromHistory: true });
+  }
 }
 
 // Swap only the main modal image and active-thumb class — no full re-render.
@@ -790,5 +902,16 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Back/forward, and manual edits to the hash in the address bar.
+window.addEventListener('popstate', applyLocation);
+window.addEventListener('hashchange', applyLocation);
+
 // Boot
-document.addEventListener('DOMContentLoaded', renderApp);
+function boot() {
+  const parsed = parseHash(currentHash());
+  _appliedHash = currentHash();
+  // fromHistory: a bare tinynord.com/ stays bare rather than gaining a '#/'.
+  setRoute(parsed.route, { fromHistory: true });
+  if (parsed.productCode) openProduct(parsed.productCode, { fromHistory: true });
+}
+document.addEventListener('DOMContentLoaded', boot);
