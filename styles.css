@@ -1,31 +1,17 @@
-/* Tinynord — brandbook-aligned (lime / beige / black, Cera Pro, dotted-circle motif) */
+/* Tinynord — brandbook-aligned (lime / beige / black, Figtree, dotted-circle motif) */
 
 @font-face {
-  font-family: 'Cera Pro';
-  src: url('fonts/CeraPRO-Light.ttf') format('truetype');
-  font-weight: 300;
+  font-family: 'Figtree';
+  src: url('fonts/figtree-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Cera Pro';
-  src: url('fonts/CeraPRO-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Cera Pro';
-  src: url('fonts/CeraPRO-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Cera Pro';
-  src: url('fonts/CeraPRO-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
+  font-family: 'Figtree';
+  src: url('fonts/figtree-latin-wght-italic.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -51,7 +37,7 @@ html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Cera Pro', system-ui, -apple-system, sans-serif;
+  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
   font-feature-settings: "ss01", "kern";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -72,7 +58,7 @@ button { font: inherit; color: inherit; }
 
 /* ─── Type ────────────────────────────────────────────────────────────── */
 .tn-h1 {
-  font-family: 'Cera Pro', system-ui, sans-serif;
+  font-family: 'Figtree', system-ui, sans-serif;
   font-weight: 500;
   color: var(--heading);
   font-size: clamp(38px, 4.8vw, 66px);
@@ -83,7 +69,7 @@ button { font: inherit; color: inherit; }
 }
 .tn-h1 em { font-style: normal; color: var(--accent); font-weight: inherit; }
 .tn-h2 {
-  font-family: 'Cera Pro', system-ui, sans-serif;
+  font-family: 'Figtree', system-ui, sans-serif;
   font-weight: 500;
   color: var(--heading);
   font-size: clamp(26px, 3vw, 40px);
@@ -94,7 +80,7 @@ button { font: inherit; color: inherit; }
 }
 .tn-h2 em { font-style: normal; color: var(--accent); font-weight: inherit; }
 .tn-eyebrow {
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -181,7 +167,7 @@ button { font: inherit; color: inherit; }
   }
   .tn-mobile-nav { display: flex; flex-direction: column; gap: 4px; }
   .tn-mobile-link {
-    font-family: 'Cera Pro', sans-serif;
+    font-family: 'Figtree', sans-serif;
     font-size: 18px;
     font-weight: 700;
     color: var(--ink);
@@ -212,7 +198,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 720px) { .tn-logo-img { height: 26px; } }
 .tn-nav { display: flex; gap: 36px; justify-content: center; }
 .tn-nav-link {
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
@@ -248,7 +234,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 880px) { .tn-hero { grid-template-columns: 1fr; gap: 48px; padding: 16px 0 64px; } }
 
 .tn-hero-eyebrow {
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -318,7 +304,7 @@ button { font: inherit; color: inherit; }
   align-items: baseline;
   gap: 24px;
 }
-.tn-hero-product-name { font-family: 'Cera Pro', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.tn-hero-product-name { font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
 .tn-hero-product-tagline { font-size: 13px; color: var(--ink); opacity: 0.65; text-align: right; max-width: 24ch; }
 
 .tn-hero-dot-1 { position: absolute; top: -40px; right: -40px; z-index: 1; opacity: 0.85; pointer-events: none; }
@@ -335,7 +321,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 720px) { .tn-slogan-band { margin: 0 -24px; padding: 40px 24px; } }
 .tn-slogan-band-text {
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-style: italic;
   font-weight: 400;
   font-size: clamp(22px, 3vw, 36px);
@@ -398,7 +384,7 @@ img.tn-cat-card-illus-inner { object-fit: cover; }
   justify-content: center;
   text-align: center;
   padding: 16px;
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-weight: 500;
   font-size: clamp(15px, 1.5vw, 19px);
   letter-spacing: 0.01em;
@@ -407,7 +393,7 @@ img.tn-cat-card-illus-inner { object-fit: cover; }
 }
 .tn-cat-card-count {
   position: absolute; top: 20px; right: 20px;
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
   color: var(--ink); opacity: 0.55;
   text-transform: uppercase;
@@ -418,7 +404,7 @@ img.tn-cat-card-illus-inner { object-fit: cover; }
 .tn-catpage-head { padding: 32px 0 48px; max-width: 760px; }
 .tn-back {
   background: none; border: 0; padding: 8px 0; margin-bottom: 32px;
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
   color: var(--ink); opacity: 0.65; cursor: pointer;
   display: inline-flex; align-items: center; gap: 8px;
@@ -444,7 +430,7 @@ img.tn-cat-card-illus-inner { object-fit: cover; }
 img.tn-prod-illus { object-fit: cover; }
 .tn-prod-img { display: block; }
 .tn-img--missing { background: var(--lightgrey); width: 100%; height: 100%; }
-.tn-catpage-sub { font-family: 'Cera Pro', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); opacity: 0.7; margin: 48px 0 24px; }
+.tn-catpage-sub { font-family: 'Figtree', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); opacity: 0.7; margin: 48px 0 24px; }
 .tn-catpage-sub:first-child { margin-top: 0; }
 .tn-hero-product-illus { width: 100%; height: 100%; }
 img.tn-hero-product-illus { object-fit: cover; object-position: 50% 40%; }
@@ -485,7 +471,7 @@ img.tn-thumb-illus { object-fit: cover; }
   .tn-modal-thumbs .tn-thumb { flex-basis: 64px; width: 64px; height: 64px; }
 }
 .tn-prod-meta { padding: 20px 4px 0; display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
-.tn-prod-name { font-family: 'Cera Pro', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; }
+.tn-prod-name { font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; }
 .tn-prod-tag { font-size: 13px; color: var(--ink); opacity: 0.65; text-align: right; max-width: 32ch; line-height: 1.4; }
 
 /* ─── Modal ──────────────────────────────────────────────────────────── */
@@ -599,7 +585,7 @@ img.tn-thumb-illus { object-fit: cover; }
   .tn-modal-info { overflow: visible; padding: 32px 24px; }
 }
 .tn-modal-title { margin-top: 12px; font-size: clamp(32px, 4vw, 52px); overflow-wrap: anywhere; hyphens: auto; }
-.tn-modal-tag { font-family: 'Cera Pro', sans-serif; font-style: italic; font-size: 18px; color: var(--ink); opacity: 0.75; margin: 12px 0 24px; }
+.tn-modal-tag { font-family: 'Figtree', sans-serif; font-style: italic; font-size: 18px; color: var(--ink); opacity: 0.75; margin: 12px 0 24px; }
 .tn-modal-desc { font-size: 15px; line-height: 1.65; color: var(--ink); opacity: 0.8; margin: 0 0 32px; text-wrap: pretty; }
 .tn-spec { display: grid; gap: 16px; margin: 0; padding: 24px 0 0; border-top: 1.5px solid var(--beige); }
 .tn-spec > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; }
@@ -634,7 +620,7 @@ img.tn-thumb-illus { object-fit: cover; }
   display: flex; flex-direction: column; gap: 10px;
   position: relative;
 }
-.tn-value-t { font-family: 'Cera Pro', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--accent); }
+.tn-value-t { font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--accent); }
 .tn-value-b { font-size: 13.5px; line-height: 1.6; color: var(--ink); opacity: 0.75; margin: 0; max-width: 34ch; }
 
 /* ─── Retailers ──────────────────────────────────────────────────────── */
@@ -659,7 +645,7 @@ img.tn-thumb-illus { object-fit: cover; }
 .tn-ret-country-h .tn-ret-flag { font-size: 15px; margin-right: 5px; }
 .tn-ret-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .tn-ret-item {
-  font-family: 'Cera Pro', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-weight: 500;
   font-size: 16px;
   letter-spacing: -0.01em;
@@ -687,11 +673,11 @@ img.tn-thumb-illus { object-fit: cover; }
 @media (max-width: 720px) { .tn-footer-top, .tn-footer-bot { padding-left: 24px; padding-right: 24px; } }
 .tn-footer-logo { height: 40px; width: auto; display: block; opacity: 0.82; }
 @media (max-width: 720px) { .tn-footer-logo { height: 34px; } }
-.tn-footer-tag { font-family: 'Cera Pro', sans-serif; font-style: italic; font-size: 18px; margin: 16px 0 8px; opacity: 0.85; }
+.tn-footer-tag { font-family: 'Figtree', sans-serif; font-style: italic; font-size: 18px; margin: 16px 0 8px; opacity: 0.85; }
 .tn-footer-addr { font-size: 13px; opacity: 0.55; margin: 0; }
 .tn-footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 @media (max-width: 540px) { .tn-footer-cols { grid-template-columns: 1fr 1fr; } }
-.tn-footer-h { font-family: 'Cera Pro', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; margin-bottom: 16px; }
+.tn-footer-h { font-family: 'Figtree', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; margin-bottom: 16px; }
 .tn-footer-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .tn-footer-cols a { font-size: 14px; color: var(--ink); opacity: 0.85; transition: color 0.2s, opacity 0.2s; cursor: pointer; }
 .tn-footer-cols a:hover { color: var(--accent); opacity: 1; }

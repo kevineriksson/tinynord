@@ -269,7 +269,7 @@ const logoMark = (size = 28, color = 'currentColor') =>
 const logoWordmark = (height = 32, color = 'currentColor') =>
   `<span style="display:inline-flex;align-items:center;gap:${height * 0.22}px;color:${color}">
      ${logoMark(Math.round(height * 0.95), color)}
-     <span style="font-family:'Cera Pro',system-ui,sans-serif;font-weight:700;font-size:${height * 0.78}px;letter-spacing:-0.025em;line-height:1;color:${color}">tinynord</span>
+     <span style="font-family:'Figtree',system-ui,sans-serif;font-weight:700;font-size:${height * 0.78}px;letter-spacing:-0.025em;line-height:1;color:${color}">tinynord</span>
    </span>`;
 
 // Small footer contact icons (inherit currentColor → --ink).
@@ -308,7 +308,7 @@ function wavyHills({ color = '#7A8E81', opacity = 1, style = '' } = {}) {
 
 const slogan = (text, color = 'currentColor', size = 16) => {
   const dot = `<span style="width:${size * 0.25}px;height:${size * 0.25}px;border-radius:50%;background:${color};display:inline-block"></span>`;
-  return `<span style="font-family:'Cera Pro',system-ui,sans-serif;font-style:italic;font-weight:400;font-size:${size}px;letter-spacing:0.02em;color:${color};display:inline-flex;align-items:center;gap:${size * 0.5}px">${dot}${escapeHtml(text)}${dot}</span>`;
+  return `<span style="font-family:'Figtree',system-ui,sans-serif;font-style:italic;font-weight:400;font-size:${size}px;letter-spacing:0.02em;color:${color};display:inline-flex;align-items:center;gap:${size * 0.5}px">${dot}${escapeHtml(text)}${dot}</span>`;
 };
 
 // ─── Product images ───────────────────────────────────────────────────────

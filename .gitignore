@@ -29,3 +29,7 @@ __pycache__/
 
 # Design source assets (large; images delivered via Cloudinary)
 GENERAL/Updates/
+
+# Unlicensed commercial font — must not be committed or redistributed
+GENERAL/TINYNORD FONTS/
+fonts/CeraPRO-*.ttf
