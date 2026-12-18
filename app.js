@@ -234,6 +234,7 @@ const RETAILERS = [
     { name: 'Jollyroom', url: 'https://www.jollyroom.se' },
     { name: 'Babyringen', url: 'https://www.babyringen.se' },
     { name: 'Babyproffsen', url: 'https://babyproffsen.se' },
+    { name: 'Toyroom', url: 'https://toyroom.se' },
   ] },
   { country: 'Denmark', flag: '🇩🇰', items: [
     { name: 'Luksusbaby', url: 'https://luksusbaby.dk' },
